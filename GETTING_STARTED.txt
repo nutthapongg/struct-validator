@@ -1,0 +1,127 @@
+================================
+  Go Generic Validator
+  เริ่มต้นใช้งานใน 5 นาที
+================================
+
+📦 โครงสร้างไฟล์
+-----------------
+go-validator/
+├── validator/
+│   ├── validator.go        # Core library
+│   └── go.mod
+├── examples/
+│   ├── api_server.go       # HTTP API server example
+│   └── custom_validators.go # Custom validators example
+├── main.go                  # Basic usage example
+├── go.mod
+├── README.md               # Full documentation
+├── USAGE.md                # Usage guide
+└── test.sh                 # Test script
+
+🚀 Quick Start
+--------------
+
+1. รัน Basic Example:
+   $ go run main.go
+
+2. รัน Custom Validators Example:
+   $ cd examples
+   $ go run custom_validators.go
+
+3. รัน API Server:
+   $ cd examples
+   $ go run api_server.go
+   
+   # ในอีก terminal, ทดสอบ API:
+   $ curl -X POST http://localhost:8080/api/users \
+     -H "Content-Type: application/json" \
+     -d '{"username":"john","email":"john@example.com","age":25,"password":"password123"}'
+
+💡 ตัวอย่างโค้ด
+----------------
+
+// 1. Import validator
+import "github.com/yourusername/validator"
+
+// 2. เพิ่ม validation tags
+type User struct {
+    Username string `validate:"required,min=3,max=20"`
+    Email    string `validate:"required,email"`
+    Age      int    `validate:"required,min=18"`
+}
+
+// 3. Validate
+v := validator.New()
+user := User{Username: "john", Email: "john@example.com", Age: 25}
+
+if err := v.Validate(user); err != nil {
+    fmt.Println("Error:", err)
+}
+
+📚 Built-in Validators
+----------------------
+- required       : ห้ามเป็นค่าว่าง
+- min=N          : ค่าต่ำสุด / ความยาวต่ำสุด
+- max=N          : ค่าสูงสุด / ความยาวสูงสุด
+- positive       : ต้องเป็นเลขบวก
+- email          : รูปแบบ email
+- url            : รูปแบบ URL
+- len=N          : ความยาวที่แน่นอน
+- in=A|B|C       : ค่าอยู่ในชุดที่กำหนด
+- numeric        : ตรวจสอบว่าเป็นตัวเลข
+
+🔧 Custom Validator
+-------------------
+
+// 1. สร้าง function
+func validateThaiPhone(value interface{}, params []string) error {
+    phone, ok := value.(string)
+    if !ok {
+        return fmt.Errorf("must be a string")
+    }
+    if len(phone) != 10 {
+        return fmt.Errorf("must be 10 digits")
+    }
+    return nil
+}
+
+// 2. Register
+v.RegisterValidator("thai_phone", validateThaiPhone)
+
+// 3. ใช้งาน
+type Contact struct {
+    Phone string `validate:"thai_phone"`
+}
+
+📖 เอกสารเพิ่มเติม
+------------------
+- README.md    : เอกสารหลักครบถ้วน
+- USAGE.md     : คู่มือการใช้งานแบบละเอียด
+
+💻 ใช้ใน Project
+----------------
+
+1. Copy validator directory:
+   $ cp -r validator /path/to/your/project/
+
+2. Import ใน code:
+   import "yourproject/validator"
+
+3. เริ่มใช้งาน!
+
+🎯 Use Cases
+------------
+✓ API Request Validation
+✓ Database Model Validation
+✓ Configuration File Validation
+✓ Form Data Validation
+✓ Custom Business Logic Validation
+
+🤝 Support
+----------
+ดูตัวอย่างเพิ่มเติมใน:
+- main.go                      (Basic usage)
+- examples/api_server.go       (HTTP API)
+- examples/custom_validators.go (Custom validators)
+
+Happy Validating! 🎉
